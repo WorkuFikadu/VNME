@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - VNME</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Core Branding and Reset */
+        :root {
+            --color-primary: #004d40; /* Dark Teal - Security & Trust (VNME Brand Color) */
+            --color-secondary: #ff6f00; /* Orange - Action & Innovation (VNME Accent Color) */
+            --color-accent: #daa520; /* Gold - Ethiopian Heritage */
+            --color-light: #f4f4f4;
+            --color-dark: #333;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--color-dark);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-padded {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--color-light);
+        }
+
+        /* Typography */
+        h1 { font-size: 3rem; font-weight: 700; color: var(--color-primary); }
+        h2 { font-size: 2.2rem; margin-bottom: 10px; text-align: center; color: var(--color-primary); }
+        h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .subtitle { text-align: center; margin-bottom: 40px; color: #666; font-size: 1.1rem; }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--color-secondary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 111, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #00695c;
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-tertiary:hover {
+            color: var(--color-secondary);
+            border-bottom: 2px solid var(--color-secondary);
+        }
+
+        /* Header & Navigation */
+        #main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        #main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--color-secondary);
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            padding: 10px 15px;
+            transition: color 0.3s;
+            position: relative;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--color-primary);
+        }
+
+        nav ul li a:hover::after, nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: calc(100% - 30px);
+            height: 2px;
+            background-color: var(--color-secondary);
+        }
+
+        nav ul li.cta a {
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-left: 15px;
+        }
+
+        nav ul li.cta a i { margin-left: 5px; }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* Sub-Page Hero Banner */
+        .page-hero {
+            background: var(--color-primary);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        /* Property Search Section */
+        .property-search {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .search-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-actions .btn-primary {
+            margin-right: 10px;
+        }
+
+        .search-actions .reset-btn {
+            background: none;
+            border: none;
+            color: var(--color-primary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Property Listings */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .property-media {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .property-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-card:hover .property-media img {
+            transform: scale(1.1);
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag-tour {
+            background: var(--color-secondary);
+            cursor: pointer;
+        }
+
+        .tag-new {
+            background: var(--color-accent);
+        }
+
+        .tag-sale {
+            background: #e53935;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .card-content .details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .card-content .details span {
+            display: flex;
+            align-items: center;
+        }
+
+        .card-content .details i {
+            margin-right: 5px;
+            color: var(--color-secondary);
+        }
+
+        /* Property Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalopen 0.5s;
+        }
+
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--color-accent);
+            transform: rotate(90deg);
+        }
+
+        .property-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .property-images {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .property-images img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .property-images img:hover {
+            transform: scale(1.05);
+        }
+
+        .property-info h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .property-info .price {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .property-info .details {
+            margin-bottom: 20px;
+        }
+
+        .property-info .details span {
+            display: inline-block;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        .property-info .details i {
+            color: var(--color-secondary);
+            margin-right: 5px;
+        }
+
+        .property-info p {
+            margin-bottom: 20px;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .property-actions button {
+            flex: 1;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .pagination a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 5px;
+            background: white;
+            color: var(--color-primary);
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .pagination a:hover,
+        .pagination a.active {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        /* Footer */
+        #main-footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #555;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h4 {
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--color-secondary);
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--color-secondary);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover { 
+            color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            padding-top: 20px;
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .property-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-filters {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                display: none;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                VN<span>ME</span>
+            </a>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties.html" class="active">Properties</a></li>
+                    <li><a href="culture.html">Ethiopian Culture</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="cta"><a href="signin.html">Sign In <i class="fas fa-user-circle"></i></a></li>
+                </ul>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1 data-aos="fade-up">Property Listings</h1>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Find your dream home or investment property in Ethiopia</p>
+        </div>
+    </section>
+
+    <section class="section-padded">
+        <div class="container">
+            <div class="property-search" data-aos="fade-up">
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter city or area">
+                    </div>
+                    <div class="filter-group">
+                        <label for="property-type">Property Type</label>
+                        <select id="property-type">
+                            <option value="all">All Types</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="villa">Villa</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="land">Land</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="transaction-type">Transaction Type</label>
+                        <select id="transaction-type">
+                            <option value="all">All Types</option>
+                            <option value="buy">For Sale</option>
+                            <option value="rent">For Rent</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="price-range">Price Range</label>
+                        <select id="price-range">
+                            <option value="all">All Prices</option>
+                            <option value="0-100000">Under 5,000,000 ETB</option>
+                            <option value="100000-250000">10,000,000 - 25,000,000 ETB</option>
+                            <option value="250000-500000">25,000,000 - 500,000,000 ETB</option>
+                            <option value="500000+">500,000,000+</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-actions">
+                    <div>
+                        <button class="btn-primary" onclick="filterProperties()">Search Properties</button>
+                        <button class="btn-primary" onclick="showVirtualTours()">Virtual Tours Only</button>
+                    </div>
+                    <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+                </div>
+            </div>
+
+            <div class="listings-grid">
+                <div class="property-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Luxury Villa">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1001')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                        <span class="tag tag-new">NEW</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Tsehay Real estate, Meri , Addis Ababa</h4>
+                        <p class="price">5,500,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-bed"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 3500 sqft</span>
+                        </div>
+                        <button class="btn-secondary" onclick="showPropertyDetails('P1001')">View Details</button>
+                    </div>
+                </div>
+                <div class="property-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Modern Apartment">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1002')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                        <span class="tag tag-sale">SALE</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Gift Real estate, Arabsa, Addis Ababa</h4>
+                        <p class="price">25,000,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 1800 sqft</span>
+                        </div>
+                        <button class="btn-secondary" onclick="showPropertyDetails('P1002')">View Details</button>
+                    </div>
+                </div>
+                <div class="property-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Commercial Space">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1003')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Commercial Space, Bole Medhanialem</h4>
+                        <p class="price">1,200,000,000 ETB </p>
+                        <div class="details">
+                            <span><i class="fas fa-store"></i> Retail</span>
+                            <span><i class="fas fa-ruler-combined"></i> 500 sqm</span>
+                            <span><i class="fas fa-users"></i> High Traffic</span>
+                        </div>
+                        <button class="btn-secondary" onclick="showPropertyDetails('P1003')">View Details</button>
+                    </div>
+                </div>
+                <div class="property-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Family House">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1004')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Family House, Jimma</h4>
+                        <p class="price">1,800,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-bed"></i> 5 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 2800 sqft</span>
+                        </div>
+                        <button class="btn-secondary" onclick="showPropertyDetails('P1004')">View Details</button>
+                    </div>
+                </div>
+                <div class="property-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Penthouse">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1005')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                        <span class="tag tag-new">NEW</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Ayat Real estate, Ayat , Addis Ababa</h4>
+                        <p class="price">7,500,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 2200 sqft</span>
+                        </div>
+                        <button class="btn-secondary" onclick="showPropertyDetails('P1005')">View Details</button>
+                    </div>
+                </div>
+                <div class="property-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Office Space">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1006')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                        <span class="tag tag-sale">SALE</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Office Space, Kazanchis</h4>
+                        <p class="price">8,500,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-building"></i> Office</span>
+                            <span><i class="fas fa-ruler-combined"></i> 800 sqm</span>
+                            <span><i class="fas fa-parking"></i> Parking</span>
+                        </div>
+                        <button class="btn-secondary" onclick="showPropertyDetails('P1006')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-links">
+                <div>
+                    <h4>VNME Platform</h4>
+                    <ul>
+                        <li><a href="properties.html">Property Search</a></li>
+                        <li><a href="goods.html">Local Goods Store</a></li>
+                        <li><a href="culture.html">Ethiopian Culture</a></li>
+                        <li><a href="#">Virtual Tours</a></li>
+                        <li><a href="#">How It Works</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">For Buyers</a></li>
+                        <li><a href="#">For Sellers</a></li>
+                        <li><a href="#">For Renters</a></li>
+                        <li><a href="#">For Artisans</a></li>
+                        <li><a href="#">Premium Listings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal & Trust</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect with us</h4>
+                    <p>Email: nafyadfikaduerena@gmail.com</p>
+                    <p>Phone: +251 911076458</p>
+                    <p>Address: Bole, Addis Ababa, Ethiopia</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 VNME - Virtual Network Marketing Ethiopia. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <div id="property-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="property-title">Property Details</h3>
+                <span class="close-btn" onclick="closePropertyModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="property-details">
+                    <div class="property-images">
+                        <img id="property-main-image" src="" alt="Property">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                            <img class="property-thumb" src="" alt="Property">
+                            <img class="property-thumb" src="" alt="Property">
+                            <img class="property-thumb" src="" alt="Property">
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3 id="property-name">Property Name</h3>
+                        <p class="price" id="property-price">$0</p>
+                        <div class="details" id="property-details">
+                            <!-- Details will be inserted here -->
+                        </div>
+                        <p id="property-description">Property description will be inserted here.</p>
+                        <div class="property-actions">
+                            <button class="btn-primary" onclick="scheduleViewing()">Schedule Viewing</button>
+                            <button class="btn-primary" onclick="contactAgent()">Contact Agent</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="virtual-tour-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Virtual Tour for Property ID: <span id="tour-id"></span></h3>
+                <span class="close-btn" onclick="closeTourModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer">
+                    <iframe id="tour-iframe" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>This is the future of property viewing: secure, remote, and comprehensive. Experience properties from anywhere in Ethiopia or around the world.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        /**
+         * VNME Properties Page Script
+         * This file handles property listing functionality and interactions.
+         */
+
+        // Initialize AOS (Animate On Scroll) library
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // --- 1. Mobile Menu Toggle ---
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // --- 2. Property Data ---
+        const properties = {
+            'P1001': {
+                name: 'Luxury Villa, Bole, Addis Ababa',
+                price: '$550,000 USD',
+                type: 'Villa',
+                beds: 4,
+                baths: 3,
+                size: '3500 sqft',
+                location: 'Bole, Addis Ababa',
+                description: 'This stunning luxury villa in the prestigious Bole district offers the perfect blend of modern comfort and traditional Ethiopian design elements. With spacious living areas, a beautiful garden, and high-end finishes throughout, this property represents the pinnacle of upscale living in Addis Ababa.',
+                images: [
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                ]
+            },
+            'P1002': {
+                name: 'Modern Apartment, Mekane Yesus',
+                price: '$250,000 USD',
+                type: 'Apartment',
+                beds: 3,
+                baths: 2,
+                size: '1800 sqft',
+                location: 'Mekane Yesus, Addis Ababa',
+                description: 'This modern apartment in the desirable Mekane Yesus area features contemporary design with Ethiopian cultural touches. The open-plan living space is perfect for entertaining, while the bedrooms offer peaceful retreats. With secure parking and a balcony overlooking the city, this apartment combines urban convenience with comfortable living.',
+                images: [
+                    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                ]
+            },
+            'P1003': {
+                name: 'Commercial Space, Bole Medhanialem',
+                price: '$1,200,000 USD',
+                type: 'Commercial',
+                beds: 'N/A',
+                baths: 'N/A',
+                size: '500 sqm',
+                location: 'Bole Medhanialem, Addis Ababa',
+                description: 'Prime commercial space in the heart of Bole Medhanialem, one of Addis Ababa\'s busiest commercial districts. This property offers excellent visibility and high foot traffic, making it ideal for retail, restaurant, or office use. With modern amenities and flexible layout options, this space can be customized to suit your business needs.',
+                images: [
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                ]
+            },
+            'P1004': {
+                name: 'Family House, Jimma',
+                price: '$180,000 USD',
+                type: 'House',
+                beds: 5,
+                baths: 3,
+                size: '2800 sqft',
+                location: 'Jimma, Ethiopia',
+                description: 'Spacious family home in the beautiful city of Jimma, known for its coffee plantations and pleasant climate. This property features traditional Ethiopian architectural elements combined with modern amenities. The large garden provides ample space for children to play, and the proximity to schools and amenities makes it ideal for families.',
+                images: [
+                    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                ]
+            },
+            'P1005': {
+                name: 'Luxury Penthouse, Bole',
+                price: '$750,000 USD',
+                type: 'Penthouse',
+                beds: 3,
+                baths: 2,
+                size: '2200 sqft',
+                location: 'Bole, Addis Ababa',
+                description: 'Exclusive penthouse offering panoramic views of Addis Ababa from its spacious terrace. This luxury residence features high-end finishes, state-of-the-art appliances, and sophisticated design elements that reflect both modern luxury and Ethiopian aesthetic. With 24/7 security and access to premium building amenities, this penthouse represents the ultimate in urban living.',
+                images: [
+                    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                ]
+            },
+            'P1006': {
+                name: 'Office Space, Kazanchis',
+                price: '$850,000 USD',
+                type: 'Office',
+                beds: 'N/A',
+                baths: 'N/A',
+                size: '800 sqm',
+                location: 'Kazanchis, Addis Ababa',
+                description: 'Modern office space in the Kazanchis business district, perfect for companies looking to establish a presence in Addis Ababa\'s growing economy. The space features an open-plan layout that can be customized to your specific needs, with ample natural light and modern infrastructure. With secure parking and proximity to government offices and international organizations, this location offers excellent business opportunities.',
+                images: [
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                ]
+            }
+        };
+
+        // --- 3. Property Details Modal ---
+        const propertyModal = document.getElementById('property-details-modal');
+        const propertyTitle = document.getElementById('property-title');
+        const propertyName = document.getElementById('property-name');
+        const propertyPrice = document.getElementById('property-price');
+        const propertyDetails = document.getElementById('property-details');
+        const propertyDescription = document.getElementById('property-description');
+        const propertyMainImage = document.getElementById('property-main-image');
+        const propertyThumbs = document.querySelectorAll('.property-thumb');
+
+        function showPropertyDetails(propertyId) {
+            const property = properties[propertyId];
+            if (!property) return;
+
+            propertyName.textContent = property.name;
+            propertyPrice.textContent = property.price;
+            propertyDescription.textContent = property.description;
+            propertyMainImage.src = property.images[0];
+
+            // Set thumbnail images
+            propertyThumbs.forEach((thumb, index) => {
+                thumb.src = property.images[index + 1] || property.images[0];
+                thumb.onclick = function() {
+                    propertyMainImage.src = this.src;
+                };
+            });
+
+            // Set property details
+            propertyDetails.innerHTML = '';
+            if (property.beds !== 'N/A') {
+                propertyDetails.innerHTML += `<span><i class="fas fa-bed"></i> ${property.beds} Beds</span>`;
+            }
+            if (property.baths !== 'N/A') {
+                propertyDetails.innerHTML += `<span><i class="fas fa-bath"></i> ${property.baths} Baths</span>`;
+            }
+            propertyDetails.innerHTML += `<span><i class="fas fa-ruler-combined"></i> ${property.size}</span>`;
+            propertyDetails.innerHTML += `<span><i class="fas fa-map-marker-alt"></i> ${property.location}</span>`;
+            propertyDetails.innerHTML += `<span><i class="fas fa-home"></i> ${property.type}</span>`;
+
+            propertyModal.style.display = 'block';
+        }
+
+        function closePropertyModal() {
+            propertyModal.style.display = 'none';
+        }
+
+        // --- 4. Virtual Tour Modal ---
+        const tourModal = document.getElementById('virtual-tour-modal');
+        const tourIdSpan = document.getElementById('tour-id');
+        const tourIframe = document.getElementById('tour-iframe');
+
+        function loadVirtualTour(propertyId) {
+            if (!tourModal) return;
+            
+            console.log(`Loading Virtual Tour for Property ID: ${propertyId}`);
+            
+            tourIdSpan.textContent = propertyId;
+            
+            // Simulating loading the actual 360 viewer
+            tourIframe.src = `https://www.google.com/maps/embed?pb=!4v1628646609432!6m8!1m7!1sCAoSK0FGMVFpcE5yN3hMUnh3M2pZd1pGd1d5d0FhMlZ0T0NtVWpLWTF3aXJ3dFhWQXJ6WkFvQkF5U0E!2m2!1d9.0054!2d38.7613!3f0!4f0!5f0.7820865974627469`;
+            
+            tourModal.style.display = 'block';
+        }
+
+        function closeTourModal() {
+            if (!tourModal) return;
+            tourModal.style.display = 'none';
+            tourIframe.src = "about:blank"; 
+        }
+
+        // --- 5. Property Filtering ---
+        function filterProperties() {
+            const location = document.getElementById('location').value;
+            const propertyType = document.getElementById('property-type').value;
+            const transactionType = document.getElementById('transaction-type').value;
+            const priceRange = document.getElementById('price-range').value;
+
+            console.log('Filtering properties with:', {
+                location,
+                propertyType,
+                transactionType,
+                priceRange
+            });
+
+            // In a real application, this would filter the displayed properties
+            showNotification('Filtering properties based on your criteria...');
+            
+            // Simulate filtering by reloading the page with query parameters
+            setTimeout(() => {
+                showNotification('Showing filtered results');
+            }, 1000);
+        }
+
+        function showVirtualTours() {
+            console.log('Showing properties with virtual tours only');
+            showNotification('Showing properties with virtual tours only');
+            
+            // In a real application, this would filter to show only properties with virtual tours
+        }
+
+        function resetFilters() {
+            document.getElementById('location').value = '';
+            document.getElementById('property-type').value = 'all';
+            document.getElementById('transaction-type').value = 'all';
+            document.getElementById('price-range').value = 'all';
+            
+            showNotification('Filters have been reset');
+        }
+
+        // --- 6. Property Actions ---
+        function scheduleViewing() {
+            const propertyName = document.getElementById('property-name').textContent;
+            showNotification(`Request to schedule viewing for ${propertyName} has been sent!`);
+            
+            // In a real application, this would open a form or redirect to a scheduling page
+        }
+
+        function contactAgent() {
+            const propertyName = document.getElementById('property-name').textContent;
+            showNotification(`Contact request for agent about ${propertyName} has been sent!`);
+            
+            // In a real application, this would open a contact form or redirect to a contact page
+        }
+
+        // --- 7. Notification System ---
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- 8. Close modals if the user clicks anywhere outside of them ---
+        window.onclick = function(event) {
+            if (event.target == propertyModal) {
+                closePropertyModal();
+            }
+            if (event.target == tourModal) {
+                closeTourModal();
+            }
+        }
+
+        // --- 9. Login Button ---
+        document.querySelector('.cta a').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Login functionality will be available soon!');
+        });
+    </script>
+</body>
+</html>

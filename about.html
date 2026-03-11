@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - VNME</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Core Branding and Reset */
+        :root {
+            --color-primary: #004d40; /* Dark Teal - Security & Trust (VNME Brand Color) */
+            --color-secondary: #ff6f00; /* Orange - Action & Innovation (VNME Accent Color) */
+            --color-accent: #daa520; /* Gold - Ethiopian Heritage */
+            --color-light: #f4f4f4;
+            --color-dark: #333;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--color-dark);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-padded {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--color-light);
+        }
+
+        /* Typography */
+        h1 { font-size: 3rem; font-weight: 700; color: var(--color-primary); }
+        h2 { font-size: 2.2rem; margin-bottom: 10px; text-align: center; color: var(--color-primary); }
+        h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .subtitle { text-align: center; margin-bottom: 40px; color: #666; font-size: 1.1rem; }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--color-secondary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 111, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #00695c;
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-tertiary:hover {
+            color: var(--color-secondary);
+            border-bottom: 2px solid var(--color-secondary);
+        }
+
+        /* Header & Navigation */
+        #main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        #main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--color-secondary);
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            padding: 10px 15px;
+            transition: color 0.3s;
+            position: relative;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--color-primary);
+        }
+
+        nav ul li a:hover::after, nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: calc(100% - 30px);
+            height: 2px;
+            background-color: var(--color-secondary);
+        }
+
+        nav ul li.cta a {
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-left: 15px;
+        }
+
+        nav ul li.cta a i { margin-left: 5px; }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* Sub-Page Hero Banner */
+        .page-hero {
+            background: var(--color-primary);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        /* About Content */
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
+            margin-bottom: 50px;
+        }
+        .about-content img {
+            max-width: 40%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .about-content div {
+            max-width: 60%;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--color-light);
+        }
+
+        .team-member h4 {
+            margin-bottom: 5px;
+            color: var(--color-primary);
+        }
+
+        .team-member p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: var(--color-light);
+            color: var(--color-primary);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        /* Value Grid */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .value-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .value-item i {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--color-primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid var(--color-secondary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid var(--color-light);
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--color-light);
+        }
+
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid var(--color-light);
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--color-light) transparent transparent;
+        }
+
+        .right::after {
+            left: -16px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .timeline-content h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        /* Video Section */
+        .video-section {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .play-button i {
+            font-size: 30px;
+            color: var(--color-secondary);
+            margin-left: 5px;
+        }
+
+        /* Footer */
+        #main-footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #555;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h4 {
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--color-secondary);
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--color-secondary);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover { 
+            color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            padding-top: 20px;
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalopen 0.5s;
+        }
+
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--color-accent);
+            transform: rotate(90deg);
+        }
+
+        .tour-viewer {
+            margin: 20px 0;
+            background: #e0f2f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        #tour-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .about-content img, .about-content div {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                display: none;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            
+            /* Timeline responsive */
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-container::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+
+            .left::after, .right::after {
+                left: 15px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                VN<span>ME</span>
+            </a>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="culture.html">Ethiopian Culture</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="cta"><a href="signin.html">Sign In <i class="fas fa-user-circle"></i></a></li>
+                </ul>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1 data-aos="fade-up">About VNME</h1>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Ethiopia's Premier Digital Marketplace</p>
+        </div>
+    </section>
+
+    <section class="section-padded">
+        <div class="container">
+            <div class="about-content" data-aos="fade-up">
+                <img src="Image/imagespo.jpg" alt="VNME Mission">
+                <div>
+                    <h3>Our Mission & Vision</h3>
+                    <p>VNME exists to transform Ethiopia's marketplace by creating a secure, transparent, and innovative digital platform that connects buyers, sellers, and renters while celebrating and preserving Ethiopia's rich cultural heritage.</p>
+                    <p>We envision a future where all Ethiopians can participate fully in the digital economy, with access to fair markets for properties, goods, and cultural products, both locally and globally.</p>
+                </div>
+            </div>
+            
+            <div class="about-content" data-aos="fade-up" data-aos-delay="200" style="flex-direction: row-reverse;">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Digital Innovation">
+                <div>
+                    <h3>Our Unique Selling Point</h3>
+                    <p><strong>VNME is Ethiopia's first and only fully integrated, secure and transparent digital marketplace that seamlessly connects buyers, sellers and renters for properties and local goods from virtual tour to legally binding transaction, all from your phone.</strong></p>
+                    <p>We solve the problems of high-cost intermediaries, lack of transparency, and inefficient manual processes by digitizing the entire transaction lifecycle while showcasing Ethiopia's rich cultural heritage to the world.</p>
+                </div>
+            </div>
+
+            <div class="video-section" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="VNME Story Video" style="width: 100%; height: 100%; object-fit: cover;">
+                <div class="video-overlay">
+                    <div class="play-button" id="play-video">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="our-story" class="section-padded bg-light">
+        <div class="container">
+            <h2 data-aos="fade-up">Our Story</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">The journey of VNME</p>
+            
+            <div class="timeline">
+                <div class="timeline-container left" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h3>2019 - The Beginning</h3>
+                        <p>Our founders recognized the need for a centralized digital marketplace in Ethiopia's fragmented property and goods sectors. The idea for VNME was born from a desire to connect Ethiopian buyers and sellers in a secure, transparent environment.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h3>2020 - Platform Development</h3>
+                        <p>Despite the challenges of the global pandemic, our team worked tirelessly to develop the VNME platform, focusing on creating virtual tour technology and secure transaction systems tailored to the Ethiopian market.</p>
+                    </div>
+                </div>
+                <div class="timeline-container left" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h3>2021 - Beta Launch</h3>
+                        <p>VNME launched its beta version with a focus on property listings in Addis Ababa. The response from early users was overwhelmingly positive, validating our approach to digital marketplace solutions in Ethiopia.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h3>2022 - Expansion</h3>
+                        <p>We expanded our services to include local goods and cultural products, connecting Ethiopian artisans with buyers both locally and internationally. Our virtual tour technology was enhanced to provide immersive experiences.</p>
+                    </div>
+                </div>
+                <div class="timeline-container left" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h3>2023 - Full Launch</h3>
+                        <p>VNME officially launched nationwide, offering comprehensive property, goods, and cultural marketplace services across Ethiopia. We partnered with local banks to facilitate secure digital transactions.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h3>2024 - Innovation & Growth</h3>
+                        <p>Today, VNME continues to innovate, introducing AI-powered property recommendations, blockchain-based transaction verification, and expanding our cultural heritage showcase to promote Ethiopian traditions globally.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="our-values" class="section-padded">
+        <div class="container">
+            <h2 data-aos="fade-up">Our Core Values</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Values that drive our mission to transform Ethiopia's digital marketplace</p>
+            
+            <div class="value-grid">
+                <div class="value-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Innovation</h3>
+                    <p>We are committed to leveraging cutting-edge technology to solve age-old problems in Ethiopia's marketplace, from virtual tours to secure digital transactions.</p>
+                </div>
+                <div class="value-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-users-cog"></i>
+                    <h3>Empowerment</h3>
+                    <p>We empower Ethiopians by giving them the tools to confidently participate in the economy, whether buying their first home or selling cultural products to the world.</p>
+                </div>
+                <div class="value-item" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-coins"></i>
+                    <h3>Affordability</h3>
+                    <p>Our low, transparent fees per transaction are designed to be affordable when compared to the inflated costs of traditional intermediaries in Ethiopia.</p>
+                </div>
+                <div class="value-item" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-globe-africa"></i>
+                    <h3>Cultural Preservation</h3>
+                    <p>We are dedicated to celebrating and preserving Ethiopia's rich cultural heritage through our platform, connecting local traditions with global markets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="our-team" class="section-padded bg-light">
+        <div class="container">
+            <h2 data-aos="fade-up">Meet Our Team</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">The passionate people behind VNME</p>
+            
+            <div class="team-grid">
+                <div class="team-member" data-aos="fade-up" data-aos-delay="200">
+                    <img src="Image/photo_2026-01-28_21-28-02.jpg" alt="CEO">
+                    <h4>Worku Fikadu</h4>
+                    <p>CEO & Co-Founder</p>
+                    <p>With over 5 years of experience in real estate and technology, Worku leads VNME's vision to transform Ethiopia's digital marketplace.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="team-member" data-aos="fade-up" data-aos-delay="300">
+                    <img src="Image/imagesr.jpg" alt="CTO">
+                    <h4>Abebe Fikadu</h4>
+                    <p>CTO & Co-Founder</p>
+                    <p>Abebe's brings her expertise in software development and AI to create the innovative technology that powers VNME's platform.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-member" data-aos="fade-up" data-aos-delay="400">
+                    <img src="Image/photo_2025-07-19_07-57-47.jpg" alt="CFO">
+                    <h4> Haile Fikadu </h4>
+                    <p>CFO & Co-Founder</p>
+                    <p>Haile's financial expertise and understanding of Ethiopian markets ensures VNME's sustainable growth and economic impact.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="team-member" data-aos="fade-up" data-aos-delay="500">
+                    <img src="Image/chaltu.jpg" alt="Head of Culture">
+                    <h4>Chaltu Fikadu</h4>
+                    <p>Head of Cultural Heritage</p>
+                    <p>Chaltu's passion for Ethiopian culture and traditions drives our efforts to preserve and showcase Ethiopia's rich heritage through VNME.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="join-us" class="section-padded">
+        <div class="container">
+            <h2 data-aos="fade-up">Join Our Journey</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Be part of Ethiopia's digital marketplace revolution</p>
+            
+            <div class="about-content" data-aos="fade-up" data-aos-delay="200">
+                <div>
+                    <h3>Careers at VNME</h3>
+                    <p>We're always looking for talented individuals who share our passion for innovation and commitment to transforming Ethiopia's digital marketplace. Whether you're a developer, designer, marketer, or cultural expert, there may be a place for you at VNME.</p>
+                    <a href="#" class="btn-primary">View Open Positions</a>
+                </div>
+                <div>
+                    <h3>Partner With Us</h3>
+                    <p>We believe in the power of collaboration. VNME partners with banks, real estate agencies, artisan cooperatives, cultural organizations, and government bodies to create a comprehensive ecosystem for Ethiopia's digital marketplace.</p>
+                    <a href="#" class="btn-primary">Become a Partner</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-links">
+                <div>
+                    <h4>VNME Platform</h4>
+                    <ul>
+                        <li><a href="properties.html">Property Search</a></li>
+                        <li><a href="goods.html">Local Goods Store</a></li>
+                        <li><a href="culture.html">Ethiopian Culture</a></li>
+                        <li><a href="#">Virtual Tours</a></li>
+                        <li><a href="#">How It Works</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">For Buyers</a></li>
+                        <li><a href="#">For Sellers</a></li>
+                        <li><a href="#">For Renters</a></li>
+                        <li><a href="#">For Artisans</a></li>
+                        <li><a href="#">Premium Listings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal & Trust</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect with us</h4>
+                    <p>Email: nafyadfikaduerena@gmail.com</p>
+                    <p>Phone: +251 9 11076458 </p>
+                    <p>Address: Bole, Addis Ababa, Ethiopia</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 VNME - Virtual Network Marketing Ethiopia. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>The VNME Story</h3>
+                <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer">
+                    <iframe id="video-iframe" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>Learn about our journey to create Ethiopia's premier digital marketplace that celebrates the country's rich cultural heritage while transforming how Ethiopians buy, sell, and rent properties and goods.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        /**
+         * VNME About Page Script
+         * This file handles interactions on the About page.
+         */
+
+        // Initialize AOS (Animate On Scroll) library
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // --- 1. Mobile Menu Toggle ---
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // --- 2. Video Modal Functionality ---
+        const videoModal = document.getElementById('video-modal');
+        const videoIframe = document.getElementById('video-iframe');
+
+        document.getElementById('play-video').addEventListener('click', function() {
+            videoIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ";
+            videoModal.style.display = 'block';
+        });
+
+        function closeVideoModal() {
+            if (!videoModal) return;
+            videoModal.style.display = 'none';
+            videoIframe.src = "about:blank"; 
+        }
+
+        // --- 3. Close modal if the user clicks anywhere outside of it ---
+        window.onclick = function(event) {
+            if (event.target == videoModal) {
+                closeVideoModal();
+            }
+        }
+
+        // --- 4. Notification System ---
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- 5. Login Button ---
+        document.querySelector('.cta a').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Login functionality will be available soon!');
+        });
+    </script>
+</body>
+</html>

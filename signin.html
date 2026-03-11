@@ -1,0 +1,1961 @@
+<style>*** End Patch
+
+        .property-media, .product-media {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .property-media img, .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-card:hover .property-media img,
+        .product-card:hover .product-media img {
+            transform: scale(1.1);
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag-tour {
+            background: var(--color-secondary);
+            cursor: pointer;
+        }
+
+        .tag-new {
+            background: var(--color-accent);
+        }
+
+        .tag-sale {
+            background: #e53935;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .card-content .details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .card-content .details span {
+            display: flex;
+            align-items: center;
+        }
+
+        .card-content .details i {
+            margin-right: 5px;
+            color: var(--color-secondary);
+        }
+
+        /* About Us Specific Styles */
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
+            margin-bottom: 50px;
+        }
+        .about-content img {
+            max-width: 40%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .about-content div {
+            max-width: 60%;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--color-light);
+        }
+
+        .team-member h4 {
+            margin-bottom: 5px;
+            color: var(--color-primary);
+        }
+
+        .team-member p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: var(--color-light);
+            color: var(--color-primary);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        /* Value Grid */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .value-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .value-item i {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Culture Section */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .culture-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .culture-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .culture-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .culture-content {
+            padding: 20px;
+        }
+
+        .culture-content h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        /* Testimonial Section */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-slide {
+            display: none;
+            padding: 40px;
+            background: white;
+            text-align: center;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        .testimonial-slide img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-slide p {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .testimonial-slide h4 {
+            color: var(--color-primary);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .testimonial-dot.active {
+            background: var(--color-secondary);
+        }
+
+        /* Contact Us Specific Styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--color-secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 111, 0, 0.2);
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        .contact-info i {
+            color: var(--color-secondary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        #main-footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #555;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h4 {
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--color-secondary);
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--color-secondary);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover { 
+            color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            padding-top: 20px;
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalopen 0.5s;
+        }
+
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--color-accent);
+            transform: rotate(90deg);
+        }
+
+        .tour-viewer {
+            margin: 20px 0;
+            background: #e0f2f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        #tour-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab-nav button {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            color: var(--color-dark);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab-nav button.active {
+            color: var(--color-primary);
+        }
+
+        .tab-nav button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Loading Animation */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--color-secondary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Ethiopian Pattern Background */
+        .ethiopian-pattern {
+            background-color: var(--color-light);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23004d40' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .about-content img, .about-content div {
+                max-width: 100%;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .search-box-main {
+                flex-direction: column;
+                align-items: center;
+                border-radius: 10px;
+            }
+            .search-box-main input, .search-box-main select, .search-box-main button {
+                width: 100%;
+                max-width: 400px;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                display: none;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                VN<span>ME</span>
+            </a>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="culture.html">Ethiopian Culture</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="cta"><a href="signin.html" id="login-btn">Sign In <i class="fas fa-user-circle"></i></a></li>
+                </ul>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+<div>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VNME - Ethiopia's Premier Digital Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #00695c;
+            --color-secondary: #f57c00;
+            --color-accent: #e53935;
+            --color-dark: #263238;
+            --color-light: #eceff1;
+            --color-white: #ffffff;
+            --color-gray: #607d8b;
+            --color-success: #4caf50;
+            --color-error: #f44336;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: #f8f9fa;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--color-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--color-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #004d40;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Unified Auth Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-modal-content {
+            background: var(--color-white);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, var(--color-primary), #004d40);
+            color: var(--color-white);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .auth-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            margin: 1.5rem 0 0;
+            padding: 0.25rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .auth-tab.active {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--color-white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .auth-body {
+            padding: 2rem;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--color-white);
+            box-shadow: 0 0 0 4px rgba(0, 105, 92, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: var(--color-error);
+            background: #fff5f5;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 2.75rem;
+            color: var(--color-gray);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 2.75rem;
+            color: var(--color-gray);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--color-primary);
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: var(--transition);
+        }
+
+        .password-strength-bar.strength-weak {
+            width: 33%;
+            background: var(--color-error);
+        }
+
+        .password-strength-bar.strength-medium {
+            width: 66%;
+            background: var(--color-secondary);
+        }
+
+        .password-strength-bar.strength-strong {
+            width: 100%;
+            background: var(--color-success);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .remember-me label {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-auth:hover {
+            background: #004d40;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-auth:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            color: var(--color-gray);
+            font-size: 0.9rem;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.875rem;
+            border: 2px solid #e0e0e0;
+            background: var(--color-white);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .social-btn:hover {
+            border-color: var(--color-primary);
+            background: #f5f5f5;
+            transform: translateY(-2px);
+        }
+
+        .social-btn.google:hover {
+            border-color: #db4437;
+            color: #db4437;
+        }
+
+        .social-btn.facebook:hover {
+            border-color: #3b5998;
+            color: #3b5998;
+        }
+
+        .auth-footer {
+            text-align: center;
+            padding: 0 2rem 2rem;
+            color: var(--color-gray);
+            font-size: 0.9rem;
+        }
+
+        .auth-footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 20000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: var(--color-error);
+        }
+
+        .notification.success {
+            background: var(--color-success);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .auth-modal-content {
+                width: 95%;
+                margin: 1rem;
+            }
+
+            .auth-header {
+                padding: 1.5rem;
+            }
+
+            .auth-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .auth-body {
+                padding: 1.5rem;
+            }
+
+            .social-login {
+                flex-direction: column;
+            }
+
+            .notification {
+                right: 10px;
+                left: 10px;
+                transform: translateY(-100px);
+            }
+
+            .notification.show {
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <!-- Unified Authentication Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-header">
+                <button class="close-modal" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 id="auth-title">Welcome to VNME</h2>
+                <p id="auth-subtitle">Your gateway to Ethiopia's digital marketplace</p>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="signin-tab">Sign In</button>
+                    <button class="auth-tab" id="register-tab">Register</button>
+                </div>
+            </div>
+            
+            <div class="auth-body">
+                <!-- Sign In Form -->
+                <form class="auth-form active" id="signin-form">
+                    <div class="form-group">
+                        <label for="signin-email">Email Address</label>
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="signin-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signin-password">Password</label>
+                        <i class="fas fa-lock input-icon"></i>
+                        <i class="fas fa-eye password-toggle" data-target="signin-password"></i>
+                        <input type="password" id="signin-password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password" id="forgot-password">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth">Sign In</button>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form" id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="register-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="tel" id="register-phone" placeholder="+251 9 XXXXXXX" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <i class="fas fa-lock input-icon"></i>
+                        <i class="fas fa-eye password-toggle" data-target="register-password"></i>
+                        <input type="password" id="register-password" placeholder="Create a strong password" required>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="password-strength-bar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <i class="fas fa-lock input-icon"></i>
+                        <i class="fas fa-eye password-toggle" data-target="register-confirm"></i>
+                        <input type="password" id="register-confirm" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="agree-terms" required>
+                            <label for="agree-terms">I agree to the <a href="#" style="color: var(--color-primary);">Terms</a> and <a href="#" style="color: var(--color-primary);">Privacy Policy</a></label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth">Create Account</button>
+                </form>
+
+                <!-- Social Login -->
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="social-btn google" id="google-auth">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="social-btn facebook" id="facebook-auth">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+            </div>
+            
+            <div class="auth-footer">
+                <p id="auth-footer-text">Don't have an account? <a href="#" id="toggle-form">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Success!</span>
+    </div>
+<!-- Notification 
+    /<script>
+        /**
+         * Unified VNME Authentication System
+         * Combined Sign In and Register in One Modal
+         */
+
+        class UnifiedAuthSystem {
+            constructor() {
+                this.currentUser = null;
+                this.currentView = 'signin';
+                this.init();
+            }
+
+            init() {
+                // Check for existing session
+                const savedUser = localStorage.getItem('vnme_user');
+                if (savedUser) {
+                    this.currentUser = JSON.parse(savedUser);
+                    this.updateAuthButton();
+                }
+
+                // Setup event listeners
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                // Open modal
+                document.getElementById('auth-trigger').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.openModal();
+                });
+
+                // Close modal
+                document.getElementById('close-modal').addEventListener('click', () => {
+                    this.closeModal();
+                });
+
+                // Close modal on outside click
+                document.getElementById('auth-modal').addEventListener('click', (e) => {
+                    if (e.target.id === 'auth-modal') {
+                        this.closeModal();
+                    }
+                });
+
+                // Tab switching
+                document.getElementById('signin-tab').addEventListener('click', () => {
+                    this.switchToSignIn();
+                });
+
+                document.getElementById('register-tab').addEventListener('click', () => {
+                    this.switchToRegister();
+                });
+
+                // Footer link toggle
+                document.getElementById('toggle-form').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (this.currentView === 'signin') {
+                        this.switchToRegister();
+                    } else {
+                        this.switchToSignIn();
+                    }
+                });
+
+                // Form submissions
+                document.getElementById('signin-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSignIn();
+                });
+
+                document.getElementById('register-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleRegister();
+                });
+
+                // Password toggles
+                document.querySelectorAll('.password-toggle').forEach(toggle => {
+                    toggle.addEventListener('click', () => {
+                        const targetId = toggle.getAttribute('data-target');
+                        const input = document.getElementById(targetId);
+                        const icon = toggle;
+                        
+                        if (input.type === 'password') {
+                            input.type = 'text';
+                            icon.classList.remove('fa-eye');
+                            icon.classList.add('fa-eye-slash');
+                        } else {
+                            input.type = 'password';
+                            icon.classList.remove('fa-eye-slash');
+                            icon.classList.add('fa-eye');
+                        }
+                    });
+                });
+
+                // Password strength checker
+                document.getElementById('register-password').addEventListener('input', (e) => {
+                    this.checkPasswordStrength(e.target.value);
+                });
+
+                // Social login
+                document.getElementById('google-auth').addEventListener('click', () => {
+                    this.handleSocialLogin('Google');
+                });
+
+                document.getElementById('facebook-auth').addEventListener('click', () => {
+                    this.handleSocialLogin('Facebook');
+                });
+
+                // Forgot password
+                document.getElementById('forgot-password').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.handleForgotPassword();
+                });
+
+                // Input validation
+                document.querySelectorAll('input[required]').forEach(input => {
+                    input.addEventListener('blur', () => {
+                        this.validateInput(input);
+                    });
+                    
+                    input.addEventListener('input', () => {
+                        if (input.classList.contains('error')) {
+                            this.validateInput(input);
+                        }
+                    });
+                });
+            }
+
+            openModal() {
+                document.getElementById('auth-modal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            closeModal() {
+                document.getElementById('auth-modal').classList.remove('active');
+                document.body.style.overflow = '';
+                this.resetForms();
+            }
+
+            switchToSignIn() {
+                this.currentView = 'signin';
+                document.getElementById('signin-tab').classList.add('active');
+                document.getElementById('register-tab').classList.remove('active');
+                document.getElementById('signin-form').classList.add('active');
+                document.getElementById('register-form').classList.remove('active');
+                
+                // Update UI text
+                document.getElementById('auth-title').textContent = 'Welcome Back!';
+                document.getElementById('auth-subtitle').textContent = 'Sign in to your VNME account';
+                document.getElementById('auth-footer-text').innerHTML = "Don't have an account? <a href='#' id='toggle-form'>Sign Up</a>";
+                
+                // Re-attach footer toggle event
+                document.getElementById('toggle-form').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.switchToRegister();
+                });
+            }
+
+            switchToRegister() {
+                this.currentView = 'register';
+                document.getElementById('register-tab').classList.add('active');
+                document.getElementById('signin-tab').classList.remove('active');
+                document.getElementById('register-form').classList.add('active');
+                document.getElementById('signin-form').classList.remove('active');
+                
+                // Update UI text
+                document.getElementById('auth-title').textContent = 'Join VNME';
+                document.getElementById('auth-subtitle').textContent = 'Create your account today';
+                document.getElementById('auth-footer-text').innerHTML = "Already have an account? <a href='#' id='toggle-form'>Sign In</a>";
+                
+                // Re-attach footer toggle event
+                document.getElementById('toggle-form').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.switchToSignIn();
+                });
+            }
+
+            handleSignIn() {
+                const email = document.getElementById('signin-email').value;
+                const password = document.getElementById('signin-password').value;
+                const remember = document.getElementById('remember-me').checked;
+
+                // Validate
+                if (!this.validateEmail(email)) {
+                    this.showError('Please enter a valid email address');
+                    return;
+                }
+
+                if (!password) {
+                    this.showError('Please enter your password');
+                    return;
+                }
+
+                // Mock authentication
+                const users = JSON.parse(localStorage.getItem('vnme_users') || '[]');
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    this.currentUser = user;
+                    if (remember) {
+                        localStorage.setItem('vnme_user', JSON.stringify(user));
+                    } else {
+                        sessionStorage.setItem('vnme_user', JSON.stringify(user));
+                    }
+                    this.updateAuthButton();
+                    this.closeModal();
+                    this.showSuccess(`Welcome back, ${user.name}!`);
+                } else {
+                    this.showError('Invalid email or password');
+                }
+            }
+
+            handleRegister() {
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const phone = document.getElementById('register-phone').value;
+                const password = document.getElementById('register-password').value;
+                const confirm = document.getElementById('register-confirm').value;
+                const agree = document.getElementById('agree-terms').checked;
+
+                // Validate all fields
+                if (!name || name.length < 3) {
+                    this.showError('Please enter your full name');
+                    return;
+                }
+
+                if (!this.validateEmail(email)) {
+                    this.showError('Please enter a valid email address');
+                    return;
+                }
+
+                if (!phone || phone.length < 10) {
+                    this.showError('Please enter a valid phone number');
+                    return;
+                }
+
+                if (password.length < 8) {
+                    this.showError('Password must be at least 8 characters');
+                    return;
+                }
+
+                if (password !== confirm) {
+                    this.showError('Passwords do not match');
+                    return;
+                }
+
+                if (!agree) {
+                    this.showError('You must agree to the terms and conditions');
+                    return;
+                }
+
+                // Check if user already exists
+                const users = JSON.parse(localStorage.getItem('vnme_users') || '[]');
+                if (users.find(u => u.email === email)) {
+                    this.showError('An account with this email already exists');
+                    return;
+                }
+
+                // Create new user
+                const newUser = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    phone,
+                    password, // In real app, this would be hashed
+                    createdAt: new Date().toISOString(),
+                    preferences: {
+                        notifications: true,
+                        newsletter: false
+                    }
+                };
+
+                users.push(newUser);
+                localStorage.setItem('vnme_users', JSON.stringify(users));
+
+                // Auto sign in
+                this.currentUser = newUser;
+                localStorage.setItem('vnme_user', JSON.stringify(newUser));
+                this.updateAuthButton();
+                this.closeModal();
+                this.showSuccess(`Welcome to VNME, ${name}!`);
+            }
+
+            handleSocialLogin(provider) {
+                // Mock social login
+                const mockUser = {
+                    id: Date.now(),
+                    name: `${provider} User`,
+                    email: `user@${provider.toLowerCase()}.com`,
+                    phone: '+251 9 00000000',
+                    avatar: `https://ui-avatars.com/api/?name=${provider}&background=00695c&color=fff`,
+                    createdAt: new Date().toISOString(),
+                    provider: provider
+                };
+
+                this.currentUser = mockUser;
+                localStorage.setItem('vnme_user', JSON.stringify(mockUser));
+                this.updateAuthButton();
+                this.closeModal();
+                this.showSuccess(`Welcome, ${mockUser.name}!`);
+            }
+
+            handleForgotPassword() {
+                const email = document.getElementById('signin-email').value;
+                
+                if (!email) {
+                    this.showError('Please enter your email address first');
+                    return;
+                }
+
+                if (!this.validateEmail(email)) {
+                    this.showError('Please enter a valid email address');
+                    return;
+                }
+
+                // Mock password reset
+                this.showSuccess('Password reset link sent to your email!');
+            }
+
+            validateInput(input) {
+                if (input.hasAttribute('required') && !input.value) {
+                    input.classList.add('error');
+                    return false;
+                }
+                
+                if (input.type === 'email' && input.value && !this.validateEmail(input.value)) {
+                    input.classList.add('error');
+                    return false;
+                }
+                
+                input.classList.remove('error');
+                return true;
+            }
+
+            validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            checkPasswordStrength(password) {
+                const bar = document.getElementById('password-strength-bar');
+                let strength = 0;
+
+                if (password.length >= 8) strength++;
+                if (password.match(/[a-z]+/)) strength++;
+                if (password.match(/[A-Z]+/)) strength++;
+                if (password.match(/[0-9]+/)) strength++;
+                if (password.match(/[$@#&!]+/)) strength++;
+
+                bar.className = 'password-strength-bar';
+                if (password.length > 0) {
+                    if (strength <= 2) {
+                        bar.classList.add('strength-weak');
+                    } else if (strength <= 4) {
+                        bar.classList.add('strength-medium');
+                    } else {
+                        bar.classList.add('strength-strong');
+                    }
+                } else {
+                    bar.style.width = '0';
+                }
+            }
+
+            updateAuthButton() {
+                const authButton = document.getElementById('auth-trigger');
+                if (this.currentUser) {
+                    authButton.innerHTML = `<i class="fas fa-user"></i> ${this.currentUser.name}`;
+                    authButton.classList.add('logged-in');
+                } else {
+                    authButton.innerHTML = 'Sign In';
+                    authButton.classList.remove('logged-in');
+                }
+            }
+
+            resetForms() {
+                document.getElementById('signin-form').reset();
+                document.getElementById('register-form').reset();
+                document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+                document.getElementById('password-strength-bar').style.width = '0';
+            }
+
+            showSuccess(message) {
+                this.showNotification(message, 'success');
+            }
+
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+
+            showNotification(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                const icon = notification.querySelector('i');
+                const text = document.getElementById('notification-text');
+                
+                // Update content
+                text.textContent = message;
+                notification.className = 'notification show ' + type;
+                
+                // Update icon
+                if (type === 'error') {
+                    icon.className = 'fas fa-exclamation-circle';
+                } else {
+                    icon.className = 'fas fa-check-circle';
+                }
+                
+                // Auto hide
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Initialize the authentication system
+        const auth = new UnifiedAuthSystem();
+
+        // Prevent form resubmission on page refresh
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+    </script>
+    -->
+</body>
+</html>
+</div>
+
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-links">
+                <div>
+                    <h4>VNME Platform</h4>
+                    <ul>
+                        <li><a href="properties.html">Property Search</a></li>
+                        <li><a href="goods.html">Local Goods Store</a></li>
+                        <li><a href="culture.html">Ethiopian Culture</a></li>
+                        <li><a href="#">Virtual Tours</a></li>
+                        <li><a href="#">How It Works</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">For Buyers</a></li>
+                        <li><a href="#">For Sellers</a></li>
+                        <li><a href="#">For Renters</a></li>
+                        <li><a href="#">For Artisans</a></li>
+                        <li><a href="#">Premium Listings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal & Trust</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect with us</h4>
+                    <p>Email: nafyadfikaduerena@gmail.com</p>
+                    <p>Phone: +251 911 07 64 58</p>
+                    <p>Address: Bole, Addis Ababa, Ethiopia</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 VNME - Virtual Network Marketing Ethiopia. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <div id="virtual-tour-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Virtual Tour for Property ID: <span id="tour-id"></span></h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer">
+                    <iframe id="tour-iframe" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>This is the future of property viewing: secure, remote, and comprehensive. Experience properties from anywhere in Ethiopia or around the world.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Discover VNME - Ethiopia's Digital Marketplace</h3>
+                <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer">
+                    <iframe id="video-iframe" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>Learn how VNME is transforming Ethiopia's digital marketplace while celebrating and preserving the country's rich cultural heritage.</p>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="notification" id="notification"></div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+      <!-- Notification
+    <script>
+        /**
+         * VNME Front-End Interaction Script
+         * This file handles user interface logic and simulates API interactions across all pages.
+         */
+
+        // Initialize AOS (Animate On Scroll) library
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // --- 1. Mobile Menu Toggle ---
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // --- 2. Main Search Simulation ---
+        function simulateSearch() {
+            const query = document.getElementById('property-query').value.trim();
+            const type = document.getElementById('transaction-type').value;
+
+            if (query === "") {
+                showNotification("Please enter a search query.");
+                return;
+            }
+
+            console.log(`Simulating search: "${query}" for ${type} listings.`);
+            
+            // In a real application, you would redirect to the appropriate page with search parameters
+            if (type === 'property' || type === 'all') {
+                window.location.href = `properties.html?search=${encodeURIComponent(query)}`;
+            } else if (type === 'goods') {
+                window.location.href = `goods.html?search=${encodeURIComponent(query)}`;
+            } else if (type === 'culture') {
+                window.location.href = `culture.html?search=${encodeURIComponent(query)}`;
+            } else {
+                showNotification(`Searching for ${type} listings matching "${query}"...`);
+            }
+        }
+
+        // --- 3. Virtual Tour Functionality ---
+        const tourModal = document.getElementById('virtual-tour-modal');
+        const tourIdSpan = document.getElementById('tour-id');
+        const tourIframe = document.getElementById('tour-iframe');
+
+        function loadVirtualTour(propertyId) {
+            if (!tourModal) return;
+            
+            console.log(`Loading Virtual Tour for Property ID: ${propertyId}`);
+            
+            tourIdSpan.textContent = propertyId;
+            
+            // Simulating loading the actual 360 viewer
+            tourIframe.src = `https://www.google.com/maps/embed?pb=!4v1628646609432!6m8!1m7!1sCAoSK0FGMVFpcE5yN3hMUnh3M2pZd1pGd1d5d0FhMlZ0T0NtVWpLWTF3aXJ3dFhWQXJ6WkFvQkF5U0E!2m2!1d9.0054!2d38.7613!3f0!4f0!5f0.7820865974627469`;
+            
+            tourModal.style.display = 'block';
+        }
+
+        function closeModal() {
+            if (!tourModal) return;
+            tourModal.style.display = 'none';
+            tourIframe.src = "about:blank"; 
+        }
+
+        // --- 4. Video Modal Functionality ---
+        const videoModal = document.getElementById('video-modal');
+        const videoIframe = document.getElementById('video-iframe');
+
+        document.getElementById('play-video').addEventListener('click', function() {
+            videoIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ";
+            videoModal.style.display = 'block';
+        });
+
+        function closeVideoModal() {
+            if (!videoModal) return;
+            videoModal.style.display = 'none';
+            videoIframe.src = "about:blank"; 
+        }
+
+        // Close modals if the user clicks anywhere outside of them
+        window.onclick = function(event) {
+            if (event.target == tourModal) {
+                closeModal();
+            }
+            if (event.target == videoModal) {
+                closeVideoModal();
+            }
+        }
+
+        // --- 5. Testimonial Slider ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function changeSlide(slideIndex) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = slideIndex;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % slides.length;
+            changeSlide(nextSlide);
+        }, 5000);
+
+        // --- 6. Notification System ---
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- 7. Add to Cart Simulation ---
+        function addToCart(productId, productName) {
+            console.log(`Adding ${productName} (${productId}) to cart.`);
+            showNotification(`"${productName}" added to your shopping cart!`);
+            
+            // A live system would update a persistent cart count here.
+        }
+
+        // --- 8. Login Modal ---
+        document.getElementById('login-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Login functionality will be available soon!');
+        });
+
+        // --- 9. Smooth Scrolling for Navigation Links ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav ul li a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // --- 10. ScrollSpy for Navigation ---
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('nav ul li a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    V -->
+</body>
+</html>

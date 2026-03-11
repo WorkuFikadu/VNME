@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Culture - VNME</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Core Branding and Reset */
+        :root {
+            --color-primary: #004d40; /* Dark Teal - Security & Trust (VNME Brand Color) */
+            --color-secondary: #ff6f00; /* Orange - Action & Innovation (VNME Accent Color) */
+            --color-accent: #daa520; /* Gold - Ethiopian Heritage */
+            --color-light: #f4f4f4;
+            --color-dark: #333;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--color-dark);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-padded {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--color-light);
+        }
+
+        /* Typography */
+        h1 { font-size: 3rem; font-weight: 700; color: var(--color-primary); }
+        h2 { font-size: 2.2rem; margin-bottom: 10px; text-align: center; color: var(--color-primary); }
+        h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .subtitle { text-align: center; margin-bottom: 40px; color: #666; font-size: 1.1rem; }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--color-secondary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 111, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #00695c;
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-tertiary:hover {
+            color: var(--color-secondary);
+            border-bottom: 2px solid var(--color-secondary);
+        }
+
+        /* Header & Navigation */
+        #main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        #main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--color-secondary);
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            padding: 10px 15px;
+            transition: color 0.3s;
+            position: relative;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--color-primary);
+        }
+
+        nav ul li a:hover::after, nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: calc(100% - 30px);
+            height: 2px;
+            background-color: var(--color-secondary);
+        }
+
+        nav ul li.cta a {
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-left: 15px;
+        }
+
+        nav ul li.cta a i { margin-left: 5px; }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* Sub-Page Hero Banner */
+        .page-hero {
+            background: var(--color-primary);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .tab-nav button {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            color: var(--color-dark);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab-nav button.active {
+            color: var(--color-primary);
+        }
+
+        .tab-nav button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Culture Grid */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .culture-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .culture-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .culture-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .culture-content {
+            padding: 20px;
+        }
+
+        .culture-content h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        /* Video Section */
+        .video-section {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .play-button i {
+            font-size: 30px;
+            color: var(--color-secondary);
+            margin-left: 5px;
+        }
+
+        /* Festival Section */
+        .festival-timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .festival-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            transition: all 0.3s;
+        }
+
+        .festival-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .festival-card img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .festival-content {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .festival-date {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-content h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        #main-footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #555;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h4 {
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--color-secondary);
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--color-secondary);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover { 
+            color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            padding-top: 20px;
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalopen 0.5s;
+        }
+
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--color-accent);
+            transform: rotate(90deg);
+        }
+
+        .tour-viewer {
+            margin: 20px 0;
+            background: #e0f2f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        #tour-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                display: none;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            
+            .festival-card {
+                flex-direction: column;
+            }
+            
+            .festival-card img {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                VN<span>ME</span>
+            </a>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="culture.html" class="active">Ethiopian Culture</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="cta"><a href="signin.html">Sign In <i class="fas fa-user-circle"></i></a></li>
+                </ul>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1 data-aos="fade-up">Ethiopian Culture</h1>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Explore the rich heritage and traditions of Ethiopia</p>
+        </div>
+    </section>
+
+    <section class="section-padded">
+        <div class="container">
+            <div class="video-section" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ethiopian Culture Video" style="width: 100%; height: 100%; object-fit: cover;">
+                <div class="video-overlay">
+                    <div class="play-button" id="play-intro-video">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="openTab(event, 'traditions')">Traditions</button>
+                <button class="tab-btn" onclick="openTab(event, 'festivals')">Festivals</button>
+                <button class="tab-btn" onclick="openTab(event, 'cuisine')">Cuisine</button>
+                <button class="tab-btn" onclick="openTab(event, 'arts')">Arts & Crafts</button>
+                <button class="tab-btn" onclick="openTab(event, 'music')">Music & Dance</button>
+            </div>
+
+            <div id="traditions" class="tab-content active">
+                <h2 data-aos="fade-up">Ethiopian Traditions</h2>
+                <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Discover the customs and practices that define Ethiopian identity</p>
+                
+                <div class="culture-grid">
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Coffee Ceremony">
+                        <div class="culture-content">
+                            <h4>Coffee Ceremony</h4>
+                            <p>The Ethiopian coffee ceremony is an integral part of social and cultural life. An invitation to attend a coffee ceremony is considered a mark of friendship and respect.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Hospitality">
+                        <div class="culture-content">
+                            <h4>Ethiopian Hospitality</h4>
+                            <p>Hospitality is a cornerstone of Ethiopian culture. Guests are treated with utmost respect and are often served food and drink as a sign of welcome.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Traditional Clothing">
+                        <div class="culture-content">
+                            <h4>Traditional Clothing</h4>
+                            <p>Ethiopian traditional clothing varies by region and ethnicity. The habesha kemis, made of cotton, is commonly worn by women, while men often wear the netela.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="festivals" class="tab-content">
+                <h2 data-aos="fade-up">Ethiopian Festivals</h2>
+                <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Celebrate the vibrant festivals that mark Ethiopia's calendar</p>
+                
+                <div class="festival-timeline">
+                    <div class="festival-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Timkat Festival">
+                        <div class="festival-content">
+                            <span class="festival-date">January 19-20</span>
+                            <h4>Timkat (Epiphany)</h4>
+                            <p>Timkat is the Ethiopian Orthodox celebration of Epiphany, commemorating the baptism of Jesus in the Jordan River. It's a colorful three-day festival with processions, music, and the blessing of water.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="festival-card" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Meskel Festival">
+                        <div class="festival-content">
+                            <span class="festival-date">September 27</span>
+                            <h4>Meskel (Finding of the True Cross)</h4>
+                            <p>Meskel celebrates the discovery of the True Cross upon which Jesus was crucified. The festival includes the burning of a large bonfire (Demera), which symbolizes the smoke that showed Queen Helena the location of the True Cross.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="festival-card" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Enkutatash Festival">
+                        <div class="festival-content">
+                            <span class="festival-date">September 11</span>
+                            <h4>Enkutatash (Ethiopian New Year)</h4>
+                            <p>Enkutatash, meaning "gift of jewels," marks the Ethiopian New Year. It's celebrated with new clothes, flowers, and special meals, symbolizing renewal and hope for the year ahead.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cuisine" class="tab-content">
+                <h2 data-aos="fade-up">Ethiopian Cuisine</h2>
+                <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Savor the unique flavors of Ethiopian food</p>
+                
+                <div class="culture-grid">
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Injera and Wot">
+                        <div class="culture-content">
+                            <h4>Injera and Wot</h4>
+                            <p>Injera, a sourdough-risen flatbread with a unique, slightly spongy texture, is the foundation of Ethiopian meals. It's typically served with various stews known as wot.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Kitfo">
+                        <div class="culture-content">
+                            <h4>Kitfo</h4>
+                            <p>Kitfo is a traditional Ethiopian dish made from minced raw beef, marinated in mitmita (a spicy chili powder) and niter kibbeh (a spiced clarified butter). It's often served with injera and greens.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Coffee">
+                        <div class="culture-content">
+                            <h4>Ethiopian Coffee</h4>
+                            <p>Ethiopia is the birthplace of coffee, and it plays a central role in the country's culture. Ethiopian coffee is known for its diverse flavors, from winey and fruity to earthy and complex.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="arts" class="tab-content">
+                <h2 data-aos="fade-up">Ethiopian Arts & Crafts</h2>
+                <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Explore the artistic traditions that showcase Ethiopia's creativity</p>
+                
+                <div class="culture-grid">
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Crosses">
+                        <div class="culture-content">
+                            <h4>Ethiopian Crosses</h4>
+                            <p>Ethiopian crosses are distinctive religious symbols with intricate lattice-like designs. They are worn as jewelry, used in religious ceremonies, and displayed in churches throughout the country.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Traditional Textiles">
+                        <div class="culture-content">
+                            <h4>Traditional Textiles</h4>
+                            <p>Ethiopian textiles are known for their vibrant colors and intricate patterns. Handwoven fabrics, often featuring the distinctive Ethiopian motifs, are used to create traditional clothing and decorative items.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Pottery">
+                        <div class="culture-content">
+                            <h4>Ethiopian Pottery</h4>
+                            <p>Pottery has been a part of Ethiopian culture for millennia. Traditional Ethiopian pottery includes cooking vessels, storage jars, and decorative items, often featuring distinctive black and red designs.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="music" class="tab-content">
+                <h2 data-aos="fade-up">Ethiopian Music & Dance</h2>
+                <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Experience the rhythm and movement of Ethiopian cultural expression</p>
+                
+                <div class="culture-grid">
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Eskista Dance">
+                        <div class="culture-content">
+                            <h4>Eskista Dance</h4>
+                            <p>Eskista is a traditional Ethiopian dance characterized by intense shoulder movement and complex choreography. It's performed at weddings and other celebrations, with dancers moving their shoulders in rapid, rhythmic patterns.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Jazz">
+                        <div class="culture-content">
+                            <h4>Ethiopian Jazz</h4>
+                            <p>Ethiopian jazz, pioneered by artists like Mulatu Astatke, blends traditional Ethiopian music with jazz elements. This unique genre has gained international recognition and continues to evolve.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="culture-item" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Traditional Instruments">
+                        <div class="culture-content">
+                            <h4>Traditional Instruments</h4>
+                            <p>Ethiopia has a rich tradition of musical instruments, including the krar (a lyre), the kebero (a drum), and the washint (a flute). These instruments are central to traditional Ethiopian music and ceremonies.</p>
+                            <a href="#" class="btn-tertiary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cultural-products" class="section-padded bg-light">
+        <div class="container">
+            <h2 data-aos="fade-up">Ethiopian Cultural Products</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Authentic cultural items available through VNME</p>
+            
+            <div class="product-showcase">
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Handwoven Habesha Kemis">
+                    <div class="product-content">
+                        <h4>Handwoven Habesha Kemis</h4>
+                        <p>Traditional Ethiopian dress made from handwoven cotton with intricate embroidery.</p>
+                        <p class="price">1200 ETB</p>
+                        <button class="btn-secondary" onclick="addToCart('C1001', 'Handwoven Habesha Kemis')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Cross Necklace">
+                    <div class="product-content">
+                        <h4>Ethiopian Cross Necklace</h4>
+                        <p>Silver necklace featuring an intricate Ethiopian Orthodox cross design.</p>
+                        <p class="price">100 ETB</p>
+                        <button class="btn-secondary" onclick="addToCart('C1002', 'Ethiopian Cross Necklace')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Coffee Set">
+                    <div class="product-content">
+                        <h4>Traditional Coffee Set</h4>
+                        <p>Complete set for Ethiopian coffee ceremony, including jebena (coffee pot) and cups.</p>
+                        <p class="price">650 ETB</p>
+                        <button class="btn-secondary" onclick="addToCart('C1003', 'Traditional Coffee Set')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Spice Collection">
+                    <div class="product-content">
+                        <h4>Ethiopian Spice Collection</h4>
+                        <p>Collection of authentic Ethiopian spices, including berbere and mitmita.</p>
+                        <p class="price">350 ETB </p>
+                        <button class="btn-secondary" onclick="addToCart('C1004', 'Ethiopian Spice Collection')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <a href="goods.html" class="btn-primary" style="margin-top: 30px; display: block; width: fit-content; margin-left: auto; margin-right: auto;" data-aos="fade-up" data-aos-delay="600">View All Cultural Products</a>
+        </div>
+    </section>
+
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-links">
+                <div>
+                    <h4>VNME Platform</h4>
+                    <ul>
+                        <li><a href="properties.html">Property Search</a></li>
+                        <li><a href="goods.html">Local Goods Store</a></li>
+                        <li><a href="culture.html">Ethiopian Culture</a></li>
+                        <li><a href="#">Virtual Tours</a></li>
+                        <li><a href="#">How It Works</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">For Buyers</a></li>
+                        <li><a href="#">For Sellers</a></li>
+                        <li><a href="#">For Renters</a></li>
+                        <li><a href="#">For Artisans</a></li>
+                        <li><a href="#">Premium Listings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal & Trust</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect with us</h4>
+                    <p>Email: nafyadfikaduerena@gmail.com</p>
+                    <p>Phone: +251 911 076458</p>
+                    <p>Address: Bole, Addis Ababa, Ethiopia</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 VNME - Virtual Network Marketing Ethiopia. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ethiopian Cultural Heritage</h3>
+                <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer">
+                    <iframe id="video-iframe" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>Explore the rich cultural heritage of Ethiopia, from ancient traditions to vibrant festivals, unique cuisine, and artistic expressions that have been passed down through generations.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        /**
+         * VNME Culture Page Script
+         * This file handles interactions on the Ethiopian Culture page.
+         */
+
+        // Initialize AOS (Animate On Scroll) library
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // --- 1. Mobile Menu Toggle ---
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // --- 2. Tab Navigation ---
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            
+            // Show the specific tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to the button that opened the tab
+            evt.currentTarget.classList.add('active');
+        }
+
+        // --- 3. Video Modal Functionality ---
+        const videoModal = document.getElementById('video-modal');
+        const videoIframe = document.getElementById('video-iframe');
+
+        document.getElementById('play-intro-video').addEventListener('click', function() {
+            videoIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ";
+            videoModal.style.display = 'block';
+        });
+
+        function closeVideoModal() {
+            if (!videoModal) return;
+            videoModal.style.display = 'none';
+            videoIframe.src = "about:blank"; 
+        }
+
+        // --- 4. Close modal if the user clicks anywhere outside of it ---
+        window.onclick = function(event) {
+            if (event.target == videoModal) {
+                closeVideoModal();
+            }
+        }
+
+        // --- 5. Add to Cart Functionality ---
+        function addToCart(productId, productName) {
+            console.log(`Adding ${productName} (${productId}) to cart.`);
+            showNotification(`"${productName}" added to your shopping cart!`);
+            
+            // A live system would update a persistent cart count here.
+        }
+
+        // --- 6. Notification System ---
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- 7. Login Button ---
+        document.querySelector('.cta a').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Login functionality will be available soon!');
+        });
+    </script>
+</body>
+</html>

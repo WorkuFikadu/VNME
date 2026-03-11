@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VNME - Ethiopia's Premier Digital Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Core Branding and Reset */
+        :root {
+            --color-primary: #004d40; /* Dark Teal - Security & Trust (VNME Brand Color) */
+            --color-secondary: #ff6f00; /* Orange - Action & Innovation (VNME Accent Color) */
+            --color-accent: #daa520; /* Gold - Ethiopian Heritage */
+            --color-light: #f4f4f4;
+            --color-dark: #333;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--color-dark);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-padded {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--color-light);
+        }
+
+        /* Typography */
+        h1 { font-size: 3rem; font-weight: 700; color: var(--color-primary); }
+        h2 { font-size: 2.2rem; margin-bottom: 10px; text-align: center; color: var(--color-primary); }
+        h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .subtitle { text-align: center; margin-bottom: 40px; color: #666; font-size: 1.1rem; }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--color-secondary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 111, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #00695c;
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-tertiary:hover {
+            color: var(--color-secondary);
+            border-bottom: 2px solid var(--color-secondary);
+        }
+
+        /* Header & Navigation */
+        #main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        #main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--color-secondary);
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            padding: 10px 15px;
+            transition: color 0.3s;
+            position: relative;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--color-primary);
+        }
+
+        nav ul li a:hover::after, nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: calc(100% - 30px);
+            height: 2px;
+            background-color: var(--color-secondary);
+        }
+
+        nav ul li.cta a {
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-left: 15px;
+        }
+
+        nav ul li.cta a i { margin-left: 5px; }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        #hero-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,77,64,0.7) 0%, rgba(255,111,0,0.7) 100%);
+            z-index: 1;
+        }
+
+        #hero-banner .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 3.5rem;
+        }
+
+        .hero-content p {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box-main {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box-main input, .search-box-main select {
+            padding: 15px;
+            border: none;
+            background: transparent;
+            width: 300px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box-main select {
+            width: 150px;
+        }
+
+        .search-box-main button {
+            padding: 15px 25px;
+            background: var(--color-secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-box-main button:hover {
+            background: #ff9800;
+            transform: scale(1.05);
+        }
+
+        .trust-icons {
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .trust-icons i {
+            margin-right: 5px;
+            color: var(--color-accent);
+        }
+
+        /* Sub-Page Hero Banner */
+        .page-hero {
+            background: var(--color-primary);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        /* Video Section */
+        .video-section {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .play-button i {
+            font-size: 30px;
+            color: var(--color-secondary);
+            margin-left: 5px;
+        }
+
+        /* Listings Grid */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Property Card Styling */
+        .property-card, .product-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .property-card:hover, .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .property-media, .product-media {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .property-media img, .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-card:hover .property-media img,
+        .product-card:hover .product-media img {
+            transform: scale(1.1);
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag-tour {
+            background: var(--color-secondary);
+            cursor: pointer;
+        }
+
+        .tag-new {
+            background: var(--color-accent);
+        }
+
+        .tag-sale {
+            background: #e53935;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .card-content .details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .card-content .details span {
+            display: flex;
+            align-items: center;
+        }
+
+        .card-content .details i {
+            margin-right: 5px;
+            color: var(--color-secondary);
+        }
+
+        /* About Us Specific Styles */
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
+            margin-bottom: 50px;
+        }
+        .about-content img {
+            max-width: 40%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .about-content div {
+            max-width: 60%;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--color-light);
+        }
+
+        .team-member h4 {
+            margin-bottom: 5px;
+            color: var(--color-primary);
+        }
+
+        .team-member p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: var(--color-light);
+            color: var(--color-primary);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        /* Value Grid */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .value-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .value-item i {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Culture Section */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .culture-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .culture-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .culture-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .culture-content {
+            padding: 20px;
+        }
+
+        .culture-content h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        /* Testimonial Section */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-slide {
+            display: none;
+            padding: 40px;
+            background: white;
+            text-align: center;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        .testimonial-slide img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-slide p {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .testimonial-slide h4 {
+            color: var(--color-primary);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .testimonial-dot.active {
+            background: var(--color-secondary);
+        }
+
+        /* Contact Us Specific Styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--color-secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 111, 0, 0.2);
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        .contact-info i {
+            color: var(--color-secondary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        #main-footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #555;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h4 {
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--color-secondary);
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--color-secondary);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover { 
+            color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            padding-top: 20px;
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalopen 0.5s;
+        }
+
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--color-accent);
+            transform: rotate(90deg);
+        }
+
+        .tour-viewer {
+            margin: 20px 0;
+            background: #e0f2f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        #tour-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab-nav button {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            color: var(--color-dark);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab-nav button.active {
+            color: var(--color-primary);
+        }
+
+        .tab-nav button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Loading Animation */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--color-secondary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Ethiopian Pattern Background */
+        .ethiopian-pattern {
+            background-color: var(--color-light);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23004d40' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .about-content img, .about-content div {
+                max-width: 100%;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .search-box-main {
+                flex-direction: column;
+                align-items: center;
+                border-radius: 10px;
+            }
+            .search-box-main input, .search-box-main select, .search-box-main button {
+                width: 100%;
+                max-width: 400px;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                display: none;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                VN<span>ME</span>
+            </a>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="culture.html">Ethiopian Culture</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="cta"><a href="signin.html" id="login-btn">Sign In <i class="fas fa-user-circle"></i></a></li>
+                </ul>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero-banner">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1>Ethiopia's Premier Digital Marketplace</h1>
+                <p class="tagline">Connecting buyers, sellers, and renters from virtual tour to legally binding transaction, while celebrating Ethiopia's rich cultural heritage.</p>
+                
+                <div class="search-box-main" data-aos="fade-up" data-aos-delay="200">
+                    <input type="text" id="property-query" placeholder="Search by City, Property Type, or Product...">
+                    <select id="transaction-type">
+                        <option value="all">All Categories</option>
+                        <option value="property">Properties</option>
+                        <option value="goods">Local Goods</option>
+                        <option value="culture">Cultural Items</option>
+                    </select>
+                    <button onclick="simulateSearch()" class="btn-primary">Search</button>
+                </div>
+                <div class="trust-icons" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-shield-alt"></i> Secure Transactions &nbsp;|&nbsp;
+                    <i class="fas fa-camera-retro"></i> Virtual Tours &nbsp;|&nbsp;
+                    <i class="fas fa-handshake"></i> Direct Connection &nbsp;|&nbsp;
+                    <i class="fas fa-globe-africa"></i> Celebrating Ethiopian Culture
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="intro-video" class="section-padded">
+        <div class="container">
+            <h2 data-aos="fade-up">Discover VNME - Ethiopia's Digital Marketplace</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Experience the future of Ethiopian commerce</p>
+            
+            <div class="video-section" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="VNME Platform Video" style="width: 100%; height: 100%; object-fit: cover;">
+                <div class="video-overlay">
+                    <div class="play-button" id="play-video">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured-properties" class="section-padded bg-light">
+        <div class="container">
+            <h2 data-aos="fade-up">Featured Properties</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Experience the future of real estate with verified listings and remote viewing technology.</p>
+            
+            <div class="listings-grid">
+                <div class="property-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Luxury Villa">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1001')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                        <span class="tag tag-new">NEW</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Luxury Villa, Bole, Addis Ababa</h4>
+                        <p class="price">555,000,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-bed"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 3500 sqft</span>
+                        </div>
+                        <button class="btn-secondary">View Details</button>
+                    </div>
+                </div>
+                <div class="property-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Modern Apartment">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1002')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                        <span class="tag tag-sale">SALE</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Modern Apartment, Mekane Yesus</h4>
+                        <p class="price">232,500,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> 1800 sqft</span>
+                        </div>
+                        <button class="btn-secondary">View Details</button>
+                    </div>
+                </div>
+                <div class="property-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="property-media">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Commercial Space">
+                        <span class="tag tag-tour" onclick="loadVirtualTour('P1003')"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Commercial Space, Bole Medhanialem</h4>
+                        <p class="price">1,200,000,000 ETB</p>
+                        <div class="details">
+                            <span><i class="fas fa-store"></i> Retail</span>
+                            <span><i class="fas fa-ruler-combined"></i> 500 sqm</span>
+                            <span><i class="fas fa-users"></i> High Traffic</span>
+                        </div>
+                        <button class="btn-secondary">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <a href="properties.html" class="btn-tertiary" data-aos="fade-up" data-aos-delay="500">View All Properties</a>
+        </div>
+    </section>
+
+    <section id="featured-goods" class="section-padded">
+        <div class="container">
+            <h2 data-aos="fade-up">Featured Ethiopian Products</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Discover authentic Ethiopian products directly from local artisans and producers.</p>
+            
+            <div class="listings-grid">
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-media">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Coffee">
+                        <span class="tag tag-new">NEW</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Premium Yirgacheffe Coffee</h4>
+                        <p class="price">950 ETB / 1kg</p>
+                        <div class="details">
+                            <span><i class="fas fa-star"></i> 4.9 Rating</span>
+                            <span><i class="fas fa-truck"></i> Free Shipping</span>
+                        </div>
+                        <button class="btn-secondary" onclick="addToCart('G1001', 'Premium Yirgacheffe Coffee')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-media">
+                        <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Textile">
+                        <span class="tag tag-sale">20% OFF</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Handwoven Habesha Kemis</h4>
+                        <p class="price"> 1200 ETB </p>
+                        <div class="details">
+                            <span><i class="fas fa-star"></i> 4.8 Rating</span>
+                            <span><i class="fas fa-truck"></i> Free Shipping</span>
+                        </div>
+                        <button class="btn-secondary" onclick="addToCart('G1002', 'Handwoven Habesha Kemis')">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-media">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Spices">
+                    </div>
+                    <div class="card-content">
+                        <h4>Authentic Berbere Spice Mix</h4>
+                        <p class="price">250  ETB/ pack</p>
+                        <div class="details">
+                            <span><i class="fas fa-star"></i> 4.7 Rating</span>
+                            <span><i class="fas fa-truck"></i> Free Shipping</span>
+                        </div>
+                        <button class="btn-secondary" onclick="addToCart('G1003', 'Authentic Berbere Spice Mix')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <a href="goods.html" class="btn-tertiary" data-aos="fade-up" data-aos-delay="500">View All Products</a>
+        </div>
+    </section>
+
+    <section id="ethiopian-culture" class="section-padded bg-light ethiopian-pattern">
+        <div class="container">
+            <h2 data-aos="fade-up">Celebrating Ethiopian Culture</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Explore the rich heritage and traditions of Ethiopia through our curated collection.</p>
+            
+            <div class="culture-grid">
+                <div class="culture-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Coffee Ceremony">
+                    <div class="culture-content">
+                        <h4>Traditional Coffee Ceremony</h4>
+                        <p>Experience the authentic Ethiopian coffee ceremony, a cultural tradition that symbolizes hospitality and community.</p>
+                        <a href="culture.html" class="btn-tertiary">Learn More</a>
+                    </div>
+                </div>
+                <div class="culture-item" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Festivals">
+                    <div class="culture-content">
+                        <h4>Colorful Festivals</h4>
+                        <p>Discover Ethiopia's vibrant festivals, from Timkat to Meskel, celebrations that showcase the country's deep religious traditions.</p>
+                        <a href="culture.html" class="btn-tertiary">Learn More</a>
+                    </div>
+                </div>
+                <div class="culture-item" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Ethiopian Art">
+                    <div class="culture-content">
+                        <h4>Traditional Arts & Crafts</h4>
+                        <p>Explore Ethiopia's rich artistic heritage, from ancient religious art to contemporary crafts created by skilled local artisans.</p>
+                        <a href="culture.html" class="btn-tertiary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <a href="culture.html" class="btn-primary" style="margin-top: 30px; display: block; width: fit-content; margin-left: auto; margin-right: auto;" data-aos="fade-up" data-aos-delay="500">Explore Ethiopian Culture</a>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section-padded">
+        <div class="container">
+            <h2 data-aos="fade-up">What Our Customers Say</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Real experiences from our satisfied customers</p>
+            
+            <div class="testimonial-slider" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-slide active">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Customer">
+                    <p>"VNME made buying my first home in Addis Ababa so easy. The virtual tours saved me weeks of travel time, and the secure transaction process gave me complete peace of mind."</p>
+                    <h4>Sara Kebede</h4>
+                    <p>Homeowner, Addis Ababa</p>
+                </div>
+                <div class="testimonial-slide">
+                    <img src="https://randomuser.me/api/portraits/men/68.jpg" alt="Customer">
+                    <p>"As a coffee exporter, VNME has connected me with international buyers I never would have reached otherwise. The platform is secure, reliable, and has expanded my business significantly."</p>
+                    <h4>Bekele Gerba</h4>
+                    <p>Coffee Exporter, Yirgacheffe</p>
+                </div>
+                <div class="testimonial-slide">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Customer">
+                    <p>"I love shopping on VNME for authentic Ethiopian products. The quality is exceptional, and I'm supporting local artisans while getting unique items I can't find anywhere else."</p>
+                    <h4>Hana Solomon</h4>
+                    <p>Customer, Bahir Dar</p>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <span class="testimonial-dot active" onclick="changeSlide(0)"></span>
+                <span class="testimonial-dot" onclick="changeSlide(1)"></span>
+                <span class="testimonial-dot" onclick="changeSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="core-values" class="section-padded bg-light">
+        <div class="container">
+            <h2 data-aos="fade-up">Our Guiding Principles</h2>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">Values that drive our mission to transform Ethiopia's digital marketplace</p>
+            
+            <div class="value-grid">
+                <div class="value-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Innovation</h3>
+                    <p>Leveraging cutting-edge technology (3D tours, digital payments) to solve age-old problems in Ethiopia's brokerage market.</p>
+                </div>
+                <div class="value-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-users-cog"></i>
+                    <h3>Empowerment</h3>
+                    <p>Giving Ethiopians the tools to confidently participate in the economy, whether buying their first home or selling goods to the world.</p>
+                </div>
+                <div class="value-item" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-coins"></i>
+                    <h3>Affordability</h3>
+                    <p>Offering low, transparent fees per transaction, significantly undercutting the traditional high costs of intermediaries.</p>
+                </div>
+                <div class="value-item" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-globe-africa"></i>
+                    <h3>Cultural Preservation</h3>
+                    <p>Showcasing and preserving Ethiopia's rich cultural heritage through our platform, connecting local traditions with global markets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-links">
+                <div>
+                    <h4>VNME Platform</h4>
+                    <ul>
+                        <li><a href="properties.html">Property Search</a></li>
+                        <li><a href="goods.html">Local Goods Store</a></li>
+                        <li><a href="culture.html">Ethiopian Culture</a></li>
+                        <li><a href="#">Virtual Tours</a></li>
+                        <li><a href="#">How It Works</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">For Buyers</a></li>
+                        <li><a href="#">For Sellers</a></li>
+                        <li><a href="#">For Renters</a></li>
+                        <li><a href="#">For Artisans</a></li>
+                        <li><a href="#">Premium Listings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal & Trust</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect with us</h4>
+                    <p>Email: nafyadfikaduerena@gmail.com</p>
+                    <p>Phone: +251 911 07 64 58</p>
+                    <p>Address: Bole, Addis Ababa, Ethiopia</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 VNME - Virtual Network Marketing Ethiopia. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <div id="virtual-tour-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Virtual Tour for Property ID: <span id="tour-id"></span></h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer">
+                    <iframe id="tour-iframe" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>This is the future of property viewing: secure, remote, and comprehensive. Experience properties from anywhere in Ethiopia or around the world.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Discover VNME - Ethiopia's Digital Marketplace</h3>
+                <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer">
+                    <iframe id="video-iframe" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>Learn how VNME is transforming Ethiopia's digital marketplace while celebrating and preserving the country's rich cultural heritage.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        /**
+         * VNME Front-End Interaction Script
+         * This file handles user interface logic and simulates API interactions across all pages.
+         */
+
+        // Initialize AOS (Animate On Scroll) library
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // --- 1. Mobile Menu Toggle ---
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // --- 2. Main Search Simulation ---
+        function simulateSearch() {
+            const query = document.getElementById('property-query').value.trim();
+            const type = document.getElementById('transaction-type').value;
+
+            if (query === "") {
+                showNotification("Please enter a search query.");
+                return;
+            }
+
+            console.log(`Simulating search: "${query}" for ${type} listings.`);
+            
+            // In a real application, you would redirect to the appropriate page with search parameters
+            if (type === 'property' || type === 'all') {
+                window.location.href = `properties.html?search=${encodeURIComponent(query)}`;
+            } else if (type === 'goods') {
+                window.location.href = `goods.html?search=${encodeURIComponent(query)}`;
+            } else if (type === 'culture') {
+                window.location.href = `culture.html?search=${encodeURIComponent(query)}`;
+            } else {
+                showNotification(`Searching for ${type} listings matching "${query}"...`);
+            }
+        }
+
+        // --- 3. Virtual Tour Functionality ---
+        const tourModal = document.getElementById('virtual-tour-modal');
+        const tourIdSpan = document.getElementById('tour-id');
+        const tourIframe = document.getElementById('tour-iframe');
+
+        function loadVirtualTour(propertyId) {
+            if (!tourModal) return;
+            
+            console.log(`Loading Virtual Tour for Property ID: ${propertyId}`);
+            
+            tourIdSpan.textContent = propertyId;
+            
+            // Simulating loading the actual 360 viewer
+            tourIframe.src = `https://www.google.com/maps/embed?pb=!4v1628646609432!6m8!1m7!1sCAoSK0FGMVFpcE5yN3hMUnh3M2pZd1pGd1d5d0FhMlZ0T0NtVWpLWTF3aXJ3dFhWQXJ6WkFvQkF5U0E!2m2!1d9.0054!2d38.7613!3f0!4f0!5f0.7820865974627469`;
+            
+            tourModal.style.display = 'block';
+        }
+
+        function closeModal() {
+            if (!tourModal) return;
+            tourModal.style.display = 'none';
+            tourIframe.src = "about:blank"; 
+        }
+
+        // --- 4. Video Modal Functionality ---
+        const videoModal = document.getElementById('video-modal');
+        const videoIframe = document.getElementById('video-iframe');
+
+        document.getElementById('play-video').addEventListener('click', function() {
+            videoIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ";
+            videoModal.style.display = 'block';
+        });
+
+        function closeVideoModal() {
+            if (!videoModal) return;
+            videoModal.style.display = 'none';
+            videoIframe.src = "about:blank"; 
+        }
+
+        // Close modals if the user clicks anywhere outside of them
+        window.onclick = function(event) {
+            if (event.target == tourModal) {
+                closeModal();
+            }
+            if (event.target == videoModal) {
+                closeVideoModal();
+            }
+        }
+
+        // --- 5. Testimonial Slider ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function changeSlide(slideIndex) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = slideIndex;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % slides.length;
+            changeSlide(nextSlide);
+        }, 5000);
+
+        // --- 6. Notification System ---
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- 7. Add to Cart Simulation ---
+        function addToCart(productId, productName) {
+            console.log(`Adding ${productName} (${productId}) to cart.`);
+            showNotification(`"${productName}" added to your shopping cart!`);
+            
+            // A live system would update a persistent cart count here.
+        }
+
+        // --- 8. Login Modal ---
+        document.getElementById('login-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Login functionality will be available soon!');
+        });
+
+        // --- 9. Smooth Scrolling for Navigation Links ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav ul li a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // --- 10. ScrollSpy for Navigation ---
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('nav ul li a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
